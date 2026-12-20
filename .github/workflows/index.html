@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A lightweight engineering unit converter for common mechanical and general engineering units.">
+  <title>Engineering Unit Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="mark">EU</div>
+      <div>
+        <p class="eyebrow">ENGINEERING TOOLKIT</p>
+        <h1>Unit Converter</h1>
+        <p class="subtitle">Quick, reliable conversions for everyday engineering work.</p>
+      </div>
+    </header>
+
+    <section class="converter card" aria-labelledby="converter-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONVERSION WORKSPACE</p>
+          <h2 id="converter-title">Convert a measurement</h2>
+        </div>
+        <span class="live-badge"><span></span> Ready</span>
+      </div>
+
+      <label for="category">Measurement type</label>
+      <select id="category">
+        <option value="length">Length</option>
+        <option value="area">Area</option>
+        <option value="volume">Volume</option>
+        <option value="mass">Mass</option>
+        <option value="force">Force</option>
+        <option value="pressure">Pressure</option>
+        <option value="energy">Energy</option>
+        <option value="power">Power</option>
+        <option value="torque">Torque</option>
+        <option value="speed">Speed</option>
+        <option value="temperature">Temperature</option>
+      </select>
+
+      <div class="conversion-grid">
+        <div class="field">
+          <label for="inputValue">From</label>
+          <input id="inputValue" type="number" value="1" step="any" inputmode="decimal">
+          <select id="fromUnit" aria-label="From unit"></select>
+        </div>
+
+        <button id="swapButton" class="swap" type="button" aria-label="Swap units" title="Swap units">⇄</button>
+
+        <div class="field">
+          <label for="outputValue">To</label>
+          <output id="outputValue" class="result" for="inputValue">3.280839895</output>
+          <select id="toUnit" aria-label="To unit"></select>
+        </div>
+      </div>
+
+      <div class="result-line" aria-live="polite">
+        <span>Conversion result</span>
+        <strong id="summary">1 metre = 3.280839895 feet</strong>
+      </div>
+      <p id="errorMessage" class="error" role="alert"></p>
+    </section>
+
+    <section class="quick card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">QUICK REFERENCE</p>
+          <h2>Common conversions</h2>
+        </div>
+      </div>
+      <div class="quick-list">
+        <button data-category="pressure" data-value="1" data-from="bar" data-to="kPa"><span>Pressure</span><strong>1 bar → 100 kPa</strong></button>
+        <button data-category="force" data-value="1" data-from="kN" data-to="N"><span>Force</span><strong>1 kN → 1,000 N</strong></button>
+        <button data-category="power" data-value="1" data-from="hp" data-to="kW"><span>Power</span><strong>1 hp → 0.7457 kW</strong></button>
+        <button data-category="length" data-value="1" data-from="m" data-to="mm"><span>Length</span><strong>1 m → 1,000 mm</strong></button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Engineering Unit Converter <span>•</span> Open-source project</p>
+      <p>Check critical calculations against the applicable engineering standard.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
